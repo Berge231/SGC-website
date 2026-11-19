@@ -71,3 +71,7 @@ CREATE TABLE IF NOT EXISTS gallery_batch_media (
  batch_id TEXT NOT NULL REFERENCES gallery_batches(id)
 );
 INSERT OR IGNORE INTO schema_migrations(version) VALUES(2);
+CREATE TABLE IF NOT EXISTS gallery_objects (
+ media_id TEXT PRIMARY KEY REFERENCES gallery_media(id) ON DELETE CASCADE,
+ path TEXT NOT NULL, thumbnail_path TEXT
+);

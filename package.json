@@ -10,20 +10,24 @@
     "db:init": "node scripts/init.mjs",
     "admin:create": "node scripts/admin.mjs",
     "account:recover": "node scripts/recover.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --experimental-test-module-mocks --test tests/*.test.mjs",
     "demo:setup": "node scripts/demo.mjs",
     "submission:package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1",
     "db:backup": "node scripts/backup.mjs",
     "demo:package": "node scripts/submission-demo.mjs",
-    "demo:run": "node scripts/run-demo.mjs"
+    "demo:run": "node scripts/run-demo.mjs",
+    "cloud:init": "node --env-file=.env.local scripts/cloud-init.mjs",
+    "cloud:migrate": "node --env-file=.env.local scripts/migrate-supabase.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",
     "next": "16.3.5",
+    "pg": "^8.23.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

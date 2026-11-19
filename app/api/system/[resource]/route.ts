@@ -14,7 +14,7 @@ export async function GET(request: NextRequest, { params }: {
         const kind = request.nextUrl.searchParams.get('kind');
         if (kind !== 'food' && kind !== 'bakery')
             return NextResponse.json({ error: 'Invalid catalog.' }, { status: 400 });
-        return NextResponse.json({ items: catalog(kind) });
+        return NextResponse.json({ items: (await catalog(kind)) });
     }
     const user = await currentUser();
     if (!user)
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest, { params }: {
     if (resource === 'me')
         return NextResponse.json({ user });
     if (resource === 'records')
-        return NextResponse.json(records(user), { headers: { 'Cache-Control': 'no-store' } });
+        return NextResponse.json((await records(user)), { headers: { 'Cache-Control': 'no-store' } });
     return NextResponse.json({ error: 'Not found.' }, { status: 404 });
 }
 export async function POST(request: NextRequest, { params }: {
@@ -46,22 +46,22 @@ export async function POST(request: NextRequest, { params }: {
         if (resource === 'register' || resource === 'login') {
             const email = typeof input.email === 'string' ? input.email.trim().toLowerCase().slice(0, 254) : '';
             // Shared bounded gate also limits attempts spread across many email addresses.
-            throttle('auth-global', 200);
-            throttle(`auth:${digest(email)}`);
+            (await throttle('auth-global', 200));
+            (await throttle(`auth:${digest(email)}`));
             let id: string;
             if (resource === 'register')
-                id = createCustomer(input);
+                id = (await createCustomer(input));
             else {
-                const row = db().prepare('SELECT id,password_hash FROM users WHERE email=?').get(email);
+                const row = (await db().prepare('SELECT id,password_hash FROM users WHERE email=?').get(email));
                 const password = typeof input.password === 'string' ? input.password : '';
                 if (!row || password.length > 128 || !passwordMatches(password, String(row.password_hash)))
                     throw new Error('Email or password is incorrect.');
                 id = String(row.id);
             }
-            const token = createSession(id);
+            const token = (await createSession(id));
             const jar = await cookies();
             jar.set('sgc_session', token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'false', path: '/', maxAge: 7 * 86400 });
-            const user = db().prepare('SELECT role FROM users WHERE id=?').get(id);
+            const user = (await db().prepare('SELECT role FROM users WHERE id=?').get(id));
             return NextResponse.json({ redirect: input.next === '/checkout' ? '/checkout' : user?.role === 'admin' ? '/admin' : '/account' });
         }
         const user = await currentUser();
@@ -71,24 +71,24 @@ export async function POST(request: NextRequest, { params }: {
             const jar = await cookies();
             const token = jar.get('sgc_session')?.value;
             if (token)
-                db().prepare('DELETE FROM sessions WHERE token_hash=?').run(digest(token));
+                (await db().prepare('DELETE FROM sessions WHERE token_hash=?').run(digest(token)));
             jar.delete('sgc_session');
             return NextResponse.json({ redirect: '/login' });
         }
         if (['status', 'product'].includes(resource) && user.role !== 'admin')
             return NextResponse.json({ error: 'Administrator access required.' }, { status: 403 });
         if (resource === 'quote')
-            return NextResponse.json(quoteOrder(input));
+            return NextResponse.json((await quoteOrder(input)));
         if (resource === 'orders')
-            return NextResponse.json({ id: createOrder(user.id, input), redirect: '/account?saved=order' }, { status: 201 });
+            return NextResponse.json({ id: (await createOrder(user.id, input)), redirect: '/account?saved=order' }, { status: 201 });
         if (resource === 'bookings')
-            return NextResponse.json({ id: createBooking(user.id, input), redirect: '/account?saved=booking' }, { status: 201 });
+            return NextResponse.json({ id: (await createBooking(user.id, input)), redirect: '/account?saved=booking' }, { status: 201 });
         if (resource === 'status') {
-            changeStatus(user, input.kind, input.id, input.status);
+            (await changeStatus(user, input.kind, input.id, input.status));
             return NextResponse.json({ ok: true });
         }
         if (resource === 'product') {
-            const id = saveProduct(user, input);
+            const id = (await saveProduct(user, input));
             return NextResponse.json({ id, redirect: `/admin/catalog?kind=${input.kind}&edit=${id}&saved=1` });
         }
         return NextResponse.json({ error: 'Not found.' }, { status: 404 });

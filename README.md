@@ -1,5 +1,7 @@
 # Spiderman Game Center — customer request management system
 
+For Render and Supabase deployment, follow [the hosting guide](docs/HOSTING.md). Set `DATABASE_URL` to use PostgreSQL and private Supabase Storage, or leave it unset for local SQLite.
+
 Local academic project due **25 November 2026**. Next.js 16.3.5, React 19, Node.js 24+, SQLite, Tailwind CSS.
 
 ## Implemented

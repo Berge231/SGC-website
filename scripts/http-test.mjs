@@ -6,19 +6,23 @@ import { db, passwordHash } from '../lib/store.mjs';
 const base = process.env.SGC_BASE_URL || 'http://localhost:3100';
 if (!process.env.DATABASE_PATH)
     throw new Error('Set DATABASE_PATH to the isolated acceptance-test database used by the server.');
+if (process.env.DATABASE_URL) throw new Error('Run this acceptance script against an isolated local SQLite database.');
 const results = [];
 const password = randomBytes(20).toString('hex'), suffix = randomUUID().slice(0, 8);
 const email = `staff-${suffix}@example.test`;
 const staffId = randomUUID();
-db().prepare("INSERT INTO users(id,name,email,phone,password_hash,role) VALUES(?,?,?,?,?,'admin')").run(staffId, 'Demo Staff', email, '+250780000000', passwordHash(password));
+(await db().prepare("INSERT INTO users(id,name,email,phone,password_hash,role) VALUES(?,?,?,?,?,'admin')").run(staffId, 'Demo Staff', email, '+250780000000', passwordHash(password)));
 async function request(resource, input, cookie = '', origin = base) {
     const response = await fetch(`${base}/api/system/${resource}`, input === undefined ? { headers: { Cookie: cookie } } : { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin, Cookie: cookie }, body: JSON.stringify(input) });
     return { status: response.status, body: await response.json(), cookie: response.headers.get('set-cookie')?.split(';')[0] || cookie };
 }
 async function check(name, fn) { await fn(); results.push({ test: name, result: 'PASS' }); console.log('PASS', name); }
 let customer, other, staff, bookingId, orderId;
-await check('Public pages and catalog respond', async () => { for (const path of ['/', '/apartments', '/sgc-bakery', '/food-and-drinks-menu', '/login', '/register'])
-    assert.equal((await fetch(base + path)).status, 200); assert.equal((await request('catalog?kind=bakery')).body.items.length, 12); });
+await check('Public pages and catalog respond', async () => {
+    for (const path of ['/', '/apartments', '/sgc-bakery', '/food-and-drinks-menu', '/login', '/register'])
+        assert.equal((await fetch(base + path)).status, 200);
+    assert.equal((await request('catalog?kind=bakery')).body.items.length, 12);
+});
 await check('Protected pages redirect guests; protected API returns 401', async () => { const page = await fetch(base + '/admin', { redirect: 'manual' }); assert.equal(page.status, 307); assert.equal((await request('records')).status, 401); });
 await check('Cross-origin mutation is rejected', async () => assert.equal((await request('register', { email: 'cross@example.test' }, '', 'https://attacker.invalid')).status, 403));
 await check('Registration creates an authenticated customer; injected admin role ignored', async () => { const r = await request('register', { name: 'Demo Customer', email: `customer-${suffix}@example.test`, phone: '+250780000001', password, role: 'admin' }); assert.equal(r.status, 200); customer = r.cookie; const me = await request('me', undefined, customer); assert.equal(me.body.user.role, 'customer'); });

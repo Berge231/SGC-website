@@ -11,7 +11,7 @@ export type User = {
 };
 export async function currentUser(): Promise<User | null> {
     const jar = await cookies();
-    return sessionUser(jar.get('sgc_session')?.value) as User | null;
+    return (await sessionUser(jar.get('sgc_session')?.value)) as User | null;
 }
 export async function requireUser(admin = false): Promise<User> {
     const user = await currentUser();

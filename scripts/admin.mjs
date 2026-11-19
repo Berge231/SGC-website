@@ -9,10 +9,10 @@ if (!email || !password) {
 text(password, 'Password', 12, 128);
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     throw new Error('Invalid admin email.');
-const existing = db().prepare('SELECT id FROM users WHERE email=?').get(email);
+const existing = (await db().prepare('SELECT id FROM users WHERE email=?').get(email));
 if (existing) {
     console.error('Account already exists. Use the recovery command to change its password; role changes require an explicit database-owner operation.');
     process.exit(1);
 }
-db().prepare("INSERT INTO users(id,name,email,phone,password_hash,role) VALUES(?,?,?,?,?,'admin')").run(randomUUID(), process.env.ADMIN_NAME || 'SGC Administrator', email, process.env.ADMIN_PHONE || '+250789754718', passwordHash(password));
+(await db().prepare("INSERT INTO users(id,name,email,phone,password_hash,role) VALUES(?,?,?,?,?,'admin')").run(randomUUID(), process.env.ADMIN_NAME || 'SGC Administrator', email, process.env.ADMIN_PHONE || '+250789754718', passwordHash(password)));
 console.log('Administrator created. Sign in through /login.');
