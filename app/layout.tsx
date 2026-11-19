@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  icons: {
+    icon: "/Images/sgc_logo.png",
+    apple: "/Images/sgc_logo.png",
+  },
   title: "Spiderman Game Center Ltd | Kigali's Ultimate Kids & Family Fun Center",
   description:
     "Delivering safe, engaging, and memorable entertainment experiences in Masaka, Kigali, Rwanda. Arcade simulators, in-house bakery & restaurant, birthday party packages, and mobile playgrounds.",

@@ -13,7 +13,7 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
       {/* Venue photograph sits beneath the shading and architectural grid. */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <Image
-          src="/Images/home.jpg"
+          src="/Images/home.png"
           alt=""
           fill
           priority
