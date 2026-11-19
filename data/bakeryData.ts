@@ -33,16 +33,28 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "badge": "2 Tiers",
   "inclusions": [
     {
-      "name": "Giveaway",
-      "quantity": 2
-    },
-    {
-      "name": "Topper",
+      "name": "Popper",
       "quantity": 1
     },
     {
-      "name": "Candle",
+      "name": "Fireworks",
+      "quantity": 1
+    },
+    {
+      "name": "Candles",
+      "quantity": 1
+    },
+    {
+      "name": "Giveaway cakes",
       "quantity": 2
+    },
+    {
+      "name": "Champagne(Non-Alc)",
+      "quantity": 1
+    },
+    {
+      "name": "Transport(Kigali)",
+      "quantity": 1
     }
   ]
 },
@@ -59,24 +71,28 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "badge": "3 Tiers",
   "inclusions": [
     {
-      "name": "Champamye",
-      "quantity": 1
-    },
-    {
-      "name": "Giveaway",
-      "quantity": 2
-    },
-    {
       "name": "Popper",
       "quantity": 1
     },
     {
-      "name": "Topper",
+      "name": "Fireworks",
       "quantity": 1
     },
     {
-      "name": "Candle",
+      "name": "Candles",
+      "quantity": 1
+    },
+    {
+      "name": "Giveaway cakes",
       "quantity": 2
+    },
+    {
+      "name": "Champagne(Non-Alc)",
+      "quantity": 1
+    },
+    {
+      "name": "Transport(Kigali)",
+      "quantity": 1
     }
   ]
 },
@@ -93,27 +109,27 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "badge": "4 Tiers",
   "inclusions": [
     {
-      "name": "Champamye",
-      "quantity": 1
-    },
-    {
-      "name": "Giveaway",
-      "quantity": 2
-    },
-    {
       "name": "Popper",
       "quantity": 1
     },
     {
-      "name": "Topper",
+      "name": "Fireworks",
       "quantity": 1
     },
     {
-      "name": "Candle",
+      "name": "Candles",
+      "quantity": 1
+    },
+    {
+      "name": "Giveaway cakes",
       "quantity": 2
     },
     {
-      "name": "Fire Work",
+      "name": "Champagne(Non-Alc)",
+      "quantity": 1
+    },
+    {
+      "name": "Transport(Kigali)",
       "quantity": 1
     }
   ]
@@ -131,27 +147,27 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "badge": "5 Tiers",
   "inclusions": [
     {
-      "name": "Champamye",
-      "quantity": 2
-    },
-    {
-      "name": "Giveaway",
-      "quantity": 2
-    },
-    {
       "name": "Popper",
       "quantity": 1
     },
     {
-      "name": "Topper",
+      "name": "Fireworks",
       "quantity": 1
     },
     {
-      "name": "Candle",
+      "name": "Candles",
+      "quantity": 1
+    },
+    {
+      "name": "Giveaway cakes",
       "quantity": 2
     },
     {
-      "name": "Fire Work",
+      "name": "Champagne(Non-Alc)",
+      "quantity": 1
+    },
+    {
+      "name": "Transport(Kigali)",
       "quantity": 1
     }
   ]
@@ -169,27 +185,27 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "badge": "6 Tiers",
   "inclusions": [
     {
-      "name": "Champamye",
-      "quantity": 2
-    },
-    {
-      "name": "Giveaway",
-      "quantity": 2
-    },
-    {
       "name": "Popper",
       "quantity": 1
     },
     {
-      "name": "Topper",
+      "name": "Fireworks",
       "quantity": 1
     },
     {
-      "name": "Candle",
+      "name": "Candles",
+      "quantity": 1
+    },
+    {
+      "name": "Giveaway cakes",
       "quantity": 2
     },
     {
-      "name": "Fire Work",
+      "name": "Champagne(Non-Alc)",
+      "quantity": 1
+    },
+    {
+      "name": "Transport(Kigali)",
       "quantity": 1
     }
   ]
@@ -207,27 +223,27 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "badge": "7 Tiers",
   "inclusions": [
     {
-      "name": "Champamye",
-      "quantity": 2
-    },
-    {
-      "name": "Giveaway",
-      "quantity": 2
-    },
-    {
       "name": "Popper",
       "quantity": 1
     },
     {
-      "name": "Topper",
+      "name": "Fireworks",
       "quantity": 1
     },
     {
-      "name": "Candle",
+      "name": "Candles",
+      "quantity": 1
+    },
+    {
+      "name": "Giveaway cakes",
       "quantity": 2
     },
     {
-      "name": "Fire Work",
+      "name": "Champagne(Non-Alc)",
+      "quantity": 1
+    },
+    {
+      "name": "Transport(Kigali)",
       "quantity": 1
     }
   ]
