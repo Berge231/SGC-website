@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local database and submission secrets
+/storage/
+/test-results/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+/submission/
+/demo/

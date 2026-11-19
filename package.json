@@ -3,12 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:init": "node scripts/init.mjs",
+    "admin:create": "node scripts/admin.mjs",
+    "account:recover": "node scripts/recover.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "demo:setup": "node scripts/demo.mjs",
+    "submission:package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1",
+    "db:backup": "node scripts/backup.mjs",
+    "demo:package": "node scripts/submission-demo.mjs",
+    "demo:run": "node scripts/run-demo.mjs"
   },
   "dependencies": {
+    "lucide-react": "^1.48.0",
     "next": "16.3.5",
     "react": "19.2.8",
     "react-dom": "19.2.8"
@@ -22,5 +32,8 @@
     "eslint-config-next": "16.3.5",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }

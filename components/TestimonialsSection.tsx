@@ -1,0 +1,5 @@
+import Link from 'next/link';
+export default function TestimonialsSection(){
+ const steps=[['Choose your experience','Explore activities, wedding and celebration cakes, food, and apartment stays.'],['Save a request','Create an account, submit your details, and receive a reference number.'],['Follow the updates','Our team reviews availability. Check your account or contact us using your reference.']];
+ return <section className="py-20 bg-[#080d1a] border-t border-white/10"><div className="max-w-7xl mx-auto px-6"><p className="system-eyebrow">Your visit, made simple</p><h2 className="font-serif text-3xl text-white mt-4 mb-10">From an idea to a celebration</h2><div className="system-grid">{steps.map(([title,body],i)=><article key={title} className="system-card"><span className="text-amber-300 text-2xl">0{i+1}</span><h3 className="text-lg font-semibold mt-4 mb-3">{title}</h3><p className="text-sm text-slate-400 leading-relaxed">{body}</p></article>)}</div><Link href="/book" className="system-button mt-8">Start your request</Link></div></section>;
+}

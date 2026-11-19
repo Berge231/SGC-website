@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SGC Bakery | Spiderman Game Center Bakery — Masaka, Kigali</title>
+  <meta name="description" content="SGC Bakery — Wedding cakes and cakes for other parties at Spiderman Game Center.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍞</text></svg>">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <img src="../food-and-drinks-menu/Images/sgc_logo.png" alt="SGC Logo" class="nav-logo-img">
+      <div>
+        <div class="nav-title">SGC Bakery</div>
+        <div class="nav-subtitle">Spiderman Game Center</div>
+      </div>
+    </div>
+    <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+      <span class="cart-icon">🛒</span>
+      <span>Cart</span>
+      <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-slider">
+      <img src="Images/cakes/2-tier.webp" alt="Wedding Cake" class="active">
+      <img src="Images/cakes/8-12-inches.webp" alt="Other Parties Cake" loading="lazy">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1><span>SGC</span> Bakery</h1>
+      <p class="hero-tagline">Freshly Baked Happiness Every Day</p>
+      <div class="hero-badge">From Our Oven to Your Smile</div>
+    </div>
+  </header>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="category-bar" id="categoryBar">
+    <button class="cat-btn active" data-category="all"><span class="cat-icon">🍞</span> All</button>
+    <button class="cat-btn" data-category="wedding"><span class="cat-icon">💍</span> Wedding Cakes</button>
+    <button class="cat-btn" data-category="other-parties"><span class="cat-icon">🍰</span> Other Parties Cakes</button>
+  </div>
+
+  <!-- MENU GRID -->
+  <section class="menu-section" id="menuGrid">
+    <!-- Rendered dynamically from menu.js -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">SGC Bakery · Spiderman Game Center</div>
+    <div class="footer-location">📍 Masaka, Kigali · Open Daily</div>
+    <div class="footer-socials">
+      <a href="https://wa.me/250787157798" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/sgc_bakery?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://x.com/spidermancenter?s=21" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.tiktok.com/@spidermangamecenter?_r=1&_t=ZS-95ylS1VMyQs" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <div class="footer-copy">© 2026 SGC Bakery. All rights reserved.</div>
+  </footer>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>🛒 Your Order</h2>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount" id="cartTotal">0 <small>FRW</small></span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-clear" onclick="clearCart()">Clear All</button>
+        <button class="btn-checkout" onclick="openCheckout()">Checkout →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT OVERLAY -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-header">
+      <h2>Order Summary</h2>
+      <button class="checkout-back" onclick="closeCheckout()">← Back</button>
+    </div>
+    <div class="checkout-body">
+      <div class="checkout-items" id="checkoutItems"></div>
+
+      <div class="checkout-total-section">
+        <div class="checkout-total-label">Total Amount</div>
+        <div class="checkout-total-amount" id="checkoutTotal">0 <small>FRW</small></div>
+        <div class="checkout-total-items" id="checkoutItemCount">0 items</div>
+      </div>
+
+      <button class="btn-show-waiter" onclick="showToWaiter()">🔔 Show to Waiter</button>
+      <div class="waiter-notice">The waiter will confirm your order at the table</div>
+
+      <div class="waiter-display">
+        <div class="waiter-icon">🔔</div>
+        <div class="waiter-title">Order Ready</div>
+        <div class="waiter-amount" id="waiterAmount">0 <small>FRW</small></div>
+        <div class="waiter-item-count" id="waiterItemCount">0 items</div>
+        <div class="waiter-restaurant">SGC Bakery · Spiderman Game Center</div>
+        <button class="btn-done" onclick="doneWaiter()">✓ Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="firebase-config.js"></script>
+  <script src="menu.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
