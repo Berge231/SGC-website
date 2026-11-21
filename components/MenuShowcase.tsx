@@ -87,42 +87,42 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
         "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
         "tag": "2 Tiers",
         "price": "200,000 RWF",
-        "image": "/sgc-bakery/Images/cakes/2-tier.webp"
+        "image": "/sgc-bakery/Images/2-tier.png"
     },
     {
         "name": "3-Tier Cake Package",
         "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
         "tag": "3 Tiers",
         "price": "380,000 RWF",
-        "image": "/sgc-bakery/Images/cakes/3-tier.webp"
+        "image": "/sgc-bakery/Images/3-tier.png"
     },
     {
         "name": "4-Tier Cake Package",
         "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
         "tag": "4 Tiers",
         "price": "500,000 RWF",
-        "image": "/sgc-bakery/Images/cakes/4-tier.webp"
+        "image": "/sgc-bakery/Images/4-tier.png"
     },
     {
         "name": "5-Tier Cake Package",
         "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
         "tag": "5 Tiers",
         "price": "650,000 RWF",
-        "image": "/sgc-bakery/Images/cakes/5-tier.webp"
+        "image": "/sgc-bakery/Images/5-tier.png"
     },
     {
         "name": "6-Tier Cake Package",
         "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
         "tag": "6 Tiers",
         "price": "750,000 RWF",
-        "image": "/sgc-bakery/Images/cakes/6-tier.webp"
+        "image": "/sgc-bakery/Images/6-tier.png"
     },
     {
         "name": "7-Tier Cake Package",
         "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
         "tag": "7 Tiers",
         "price": "900,000 RWF",
-        "image": "/sgc-bakery/Images/cakes/7-tier.webp"
+        "image": "/sgc-bakery/Images/7-tier.png"
     }
 ],
     dining: [

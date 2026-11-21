@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
 import FloatingActions from "@/components/FloatingActions";
-import { BAKERY_CATEGORIES, BakeryItem } from "@/data/bakeryData";
+import { BAKERY_CATEGORIES, type BakeryItem } from "@/data/bakeryData";
 import {
   Search,
   ShoppingCart,
@@ -27,7 +27,7 @@ interface CartItem extends BakeryItem {
   quantity: number;
 }
 
-export default function BakeryMenu({ items: BAKERY_ITEMS }: { items: BakeryItem[] }) {
+export default function BakeryMenu({ items }: { items: BakeryItem[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -37,7 +37,11 @@ export default function BakeryMenu({ items: BAKERY_ITEMS }: { items: BakeryItem[
 
   // Filter items
   const filteredItems = useMemo(() => {
-    return BAKERY_ITEMS.filter((item) => {
+    const menuItems = [
+      ...items.filter((item) => item.category === "wedding"),
+      ...items.filter((item) => item.category === "other-parties"),
+    ];
+    return menuItems.filter((item) => {
       const matchesCategory =
         selectedCategory === "all" || item.category === selectedCategory;
       const matchesSearch =
@@ -48,7 +52,7 @@ export default function BakeryMenu({ items: BAKERY_ITEMS }: { items: BakeryItem[
         item.subcategory.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, BAKERY_ITEMS]);
+  }, [selectedCategory, searchQuery, items]);
 
   // Cart operations
   const addToCart = (item: BakeryItem) => {
@@ -227,7 +231,7 @@ export default function BakeryMenu({ items: BAKERY_ITEMS }: { items: BakeryItem[
       <section aria-labelledby="celebration-heading" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 w-full">
         <div className="grid md:grid-cols-2 rounded-3xl overflow-hidden border border-amber-200/20 bg-[#151827]">
           <div className="relative min-h-[340px] sm:min-h-[440px] bg-[#e4ded4]">
-            <Image src="/sgc-bakery/Images/cakes/3-tier.webp" alt="Three-tier white wedding cake decorated with peach roses and pearls" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
+            <Image src="/sgc-bakery/Images/3-tier.png" alt="Three-tier white wedding cake decorated with peach roses and pearls" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
             <span className="absolute bottom-5 left-5 rounded-full bg-[#080d1a]/85 px-4 py-2 text-xs text-amber-100 backdrop-blur">Crafted for your celebration</span>
           </div>
           <div className="p-7 sm:p-10 lg:p-12 flex flex-col justify-center items-start">

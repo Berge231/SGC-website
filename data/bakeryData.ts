@@ -28,7 +28,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Wedding Cakes",
   "subcategory": "Custom Cake Packages",
   "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/2-tier.webp",
+  "img": "/sgc-bakery/Images/2-tier.png",
   "photo": true,
   "badge": "2 Tiers",
   "inclusions": [
@@ -66,7 +66,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Wedding Cakes",
   "subcategory": "Custom Cake Packages",
   "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/3-tier.webp",
+  "img": "/sgc-bakery/Images/3-tier.png",
   "photo": true,
   "badge": "3 Tiers",
   "inclusions": [
@@ -104,7 +104,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Wedding Cakes",
   "subcategory": "Custom Cake Packages",
   "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/4-tier.webp",
+  "img": "/sgc-bakery/Images/4-tier.png",
   "photo": true,
   "badge": "4 Tiers",
   "inclusions": [
@@ -142,7 +142,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Wedding Cakes",
   "subcategory": "Custom Cake Packages",
   "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/5-tier.webp",
+  "img": "/sgc-bakery/Images/5-tier.png",
   "photo": true,
   "badge": "5 Tiers",
   "inclusions": [
@@ -180,7 +180,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Wedding Cakes",
   "subcategory": "Custom Cake Packages",
   "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/6-tier.webp",
+  "img": "/sgc-bakery/Images/6-tier.png",
   "photo": true,
   "badge": "6 Tiers",
   "inclusions": [
@@ -218,7 +218,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Wedding Cakes",
   "subcategory": "Custom Cake Packages",
   "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/7-tier.webp",
+  "img": "/sgc-bakery/Images/7-tier.png",
   "photo": true,
   "badge": "7 Tiers",
   "inclusions": [
@@ -256,7 +256,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Other Parties Cakes",
   "subcategory": "Celebration Cakes",
   "desc": "For other parties, birthdays and intimate celebrations. Share your preferred flavor and decoration with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/6-inches-7ecd2fae.webp",
+  "img": "/sgc-bakery/Images/6-inches-7ecd2fae.png",
   "photo": true,
   "badge": "Made to Order"
 },
@@ -268,7 +268,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Other Parties Cakes",
   "subcategory": "Celebration Cakes",
   "desc": "For other parties, birthdays and intimate celebrations. Share your preferred flavor and decoration with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/8-inches-c0e66f21.webp",
+  "img": "/sgc-bakery/Images/8-inches-c0e66f21.png",
   "photo": true,
   "badge": "Made to Order"
 },
@@ -280,7 +280,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Other Parties Cakes",
   "subcategory": "Celebration Cakes",
   "desc": "For other parties, birthdays and intimate celebrations. Share your preferred flavor and decoration with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/10-inches-d6811f85.webp",
+  "img": "/sgc-bakery/Images/10-inches-d6811f85.png",
   "photo": true,
   "badge": "Made to Order"
 },
@@ -292,7 +292,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Other Parties Cakes",
   "subcategory": "Celebration Cakes",
   "desc": "For other parties, birthdays and intimate celebrations. Share your preferred flavor and decoration with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/12-inches-946a32bb.webp",
+  "img": "/sgc-bakery/Images/12-inches-946a32bb.png",
   "photo": true,
   "badge": "Made to Order"
 },
@@ -304,7 +304,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Other Parties Cakes",
   "subcategory": "Celebration Cakes",
   "desc": "For other parties, birthdays and intimate celebrations. Share your preferred flavor and decoration with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/6-10-inches-3929a691.webp",
+  "img": "/sgc-bakery/Images/6-10-inches-3929a691.png",
   "photo": true,
   "badge": "Made to Order"
 },
@@ -316,7 +316,7 @@ export const BAKERY_ITEMS: BakeryItem[] = [
   "categoryLabel": "Other Parties Cakes",
   "subcategory": "Celebration Cakes",
   "desc": "For other parties, birthdays and intimate celebrations. Share your preferred flavor and decoration with our bakery team.",
-  "img": "/sgc-bakery/Images/cakes/8-12-inches.webp",
+  "img": "/sgc-bakery/Images/8-12-inches.png",
   "photo": true,
   "badge": "Made to Order"
 },
