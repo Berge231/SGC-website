@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
 import FloatingActions from "@/components/FloatingActions";
+import styles from "./FoodMenu.module.css";
 import { FOOD_AND_DRINKS_CATEGORIES, MenuItem } from "@/data/foodDrinksData";
 import {
   Search,
@@ -22,6 +23,8 @@ import {
   MessageCircle,
   Check,
 } from "lucide-react";
+
+const headerImages = ["food_drinks.jpg", "p1.png", "p2.png", "p3.png", "p4.png"];
 
 interface CartItem extends MenuItem {
   quantity: number;
@@ -38,6 +41,7 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [bookingModalOpen, setBookingModalOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [slideshowPaused, setSlideshowPaused] = useState(false);
 
   // Filter items based on category and search query
   const filteredItems = useMemo(() => {
@@ -110,8 +114,20 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
 
       {/* Hero Header Banner */}
       <section className="relative pt-12 pb-16 bg-gradient-to-b from-[#0c1326] via-[#080d1a] to-[#080d1a] border-b border-white/10 overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#3460f0]/15 blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#ffb703]/10 blur-[130px] pointer-events-none" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {headerImages.map((image, index) => (
+            <div
+              key={image}
+              className={styles.slide}
+              style={{
+                backgroundImage: `url('/food-and-drinks-menu/Images/${image}')`,
+                animationDelay: `${index * 5 - 1}s`,
+                animationPlayState: slideshowPaused ? "paused" : "running",
+              }}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080d1a]/90 via-[#080d1a]/75 to-[#080d1a]/60" />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb & Switcher Tags */}
@@ -126,8 +142,7 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
               <span className="text-[#3460f0] font-bold">Food &amp; Drinks Menu</span>
             </div>
 
-            {/* Prominent Two Tags Switcher */}
-            <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#0c1326] border border-white/10">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#0c1326] border border-white/10">
               <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3460f0] text-white text-xs font-bold shadow-md shadow-[#3460f0]/30">
                 <Utensils className="w-3.5 h-3.5 text-[#ffb703]" />
                 <span>Food &amp; Drinks Menu</span>
@@ -138,6 +153,12 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
               >
                 <Cake className="w-3.5 h-3.5 text-[#ffb703]" />
                 <span>Switch to Bakery Menu →</span>
+              </Link>
+              <Link
+                href="/food-and-drinks-menu/outside-catering"
+                className="rounded-xl px-4 py-2 text-xs font-bold text-[#ffb703] hover:bg-white/5"
+              >
+                Outside Catering →
               </Link>
             </div>
           </div>
@@ -158,6 +179,13 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
               fresh cold-pressed juices, and our signature eucalyptus house coolers.
               Add dishes to your cart and order directly via WhatsApp or phone.
             </p>
+            <button
+              type="button"
+              onClick={() => setSlideshowPaused((paused) => !paused)}
+              className="motion-reduce:hidden rounded-md bg-[#080d1a]/80 px-3 py-1.5 text-xs font-medium text-white hover:bg-[#080d1a]"
+            >
+              {slideshowPaused ? "Play background slideshow" : "Pause background slideshow"}
+            </button>
           </div>
 
           {/* Search Bar & Cart Trigger Pill */}

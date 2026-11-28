@@ -1,0 +1,35 @@
+.slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  animation: header-slide 25s linear infinite;
+}
+
+@keyframes header-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(4%);
+  }
+
+  4%, 20% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  24%, 100% {
+    opacity: 0;
+    transform: translateX(-4%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    animation: none;
+  }
+
+  .slide:first-child {
+    opacity: 1;
+  }
+}

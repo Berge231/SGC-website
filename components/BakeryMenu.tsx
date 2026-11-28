@@ -118,8 +118,9 @@ export default function BakeryMenu({ items }: { items: BakeryItem[] }) {
 
       {/* Hero Header Banner */}
       <section className="relative pt-12 pb-16 bg-gradient-to-b from-[#0c1326] via-[#080d1a] to-[#080d1a] border-b border-white/10 overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-[#ffb703]/15 blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/3 w-80 h-80 rounded-full bg-[#3460f0]/10 blur-[130px] pointer-events-none" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[url('/sgc-bakery/Images/bakery.jpg')] bg-cover bg-center">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080d1a]/90 via-[#080d1a]/75 to-[#080d1a]/60" />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb & Switcher Tags */}
