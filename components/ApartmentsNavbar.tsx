@@ -101,16 +101,16 @@ export default function ApartmentsNavbar({ }: { onOpenBooking?: () => void }) {
           {/* Right Action: BOOK VIA WHATSAPP */}
           <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
             <a
-              href="tel:+250787157798"
+              href="tel:+250789754718"
               className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition-all"
               title="Call Us"
             >
               <Phone className="w-3.5 h-3.5 text-[#3460f0]" />
-              <span className="hidden 2xl:inline">+250 787 157 798</span>
+              <span className="hidden 2xl:inline">+250 789 754 718</span>
             </a>
 
             <a
-              href="https://wa.me/250789754718?text=Hello%20ELITE%20Apartments!%20I%20would%20like%20to%20inquire%20about%20booking%20an%20apartment%20suite%20at%20Spiderman%20Game%20Center."
+              href="https://wa.me/250787157798?text=Hello%20ELITE%20Apartments!%20I%20would%20like%20to%20inquire%20about%20booking%20an%20apartment%20suite%20at%20Spiderman%20Game%20Center."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#3460f0] hover:bg-[#284ecc] text-white text-xs font-bold tracking-wide shadow-lg shadow-[#3460f0]/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
@@ -156,13 +156,13 @@ export default function ApartmentsNavbar({ }: { onOpenBooking?: () => void }) {
             </nav>
             <div className="pt-2">
               <a
-                href="https://wa.me/250789754718?text=Hello%20ELITE%20Apartments!%20I%20would%20like%20to%20book%20a%20suite."
+                href="https://wa.me/250787157798?text=Hello%20ELITE%20Apartments!%20I%20would%20like%20to%20book%20a%20suite."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#3460f0] text-sm font-bold text-white shadow-md shadow-[#3460f0]/30"
               >
                 <MessageCircle className="w-4 h-4 text-[#ffb703]" />
-                BOOK VIA WHATSAPP (+250 789 754 718)
+                BOOK VIA WHATSAPP (+250 787 157 798)
               </a>
             </div>
           </div>

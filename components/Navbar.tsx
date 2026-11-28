@@ -186,20 +186,20 @@ export default function Navbar({ }: { onOpenBooking?: () => void }) {
           <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
             {/* Phone link */}
             <a
-              href="tel:+250787157798"
+              href="tel:+250789754718"
               className="group flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold text-white transition-all"
               title="Call Us"
             >
               <span className="w-6 h-6 rounded-full bg-[#3460f0]/20 flex items-center justify-center text-[#3460f0] group-hover:scale-110 transition-transform">
                 <Phone className="w-3.5 h-3.5" />
               </span>
-              <span className="hidden 2xl:inline">+250 787 157 798</span>
+              <span className="hidden 2xl:inline">+250 789 754 718</span>
               <span className="2xl:hidden">Call</span>
             </a>
 
             {/* WhatsApp Direct Booking CTA */}
             <a
-              href="https://wa.me/250789754718?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20inquire%20about%20booking%20and%20activities."
+              href="https://wa.me/250787157798?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20inquire%20about%20booking%20and%20activities."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#3460f0] hover:bg-[#284ecc] text-white text-xs font-semibold tracking-wide shadow-lg shadow-[#3460f0]/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
@@ -315,20 +315,20 @@ export default function Navbar({ }: { onOpenBooking?: () => void }) {
             </nav>
             <div className="pt-3 flex flex-col gap-3">
               <a
-                href="tel:+250787157798"
+                href="tel:+250789754718"
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-white"
               >
                 <Phone className="w-4 h-4 text-[#3460f0]" />
-                Call +250 787 157 798
+                Call +250 789 754 718
               </a>
               <a
-                href="https://wa.me/250789754718?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20book%20a%20visit."
+                href="https://wa.me/250787157798?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20book%20a%20visit."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#3460f0] text-sm font-semibold text-white shadow-md shadow-[#3460f0]/30"
               >
                 <MessageCircle className="w-4 h-4 text-[#ffb703]" />
-                Book via WhatsApp (+250 789 754 718)
+                Book via WhatsApp (+250 787 157 798)
               </a>
             </div>
           </div>

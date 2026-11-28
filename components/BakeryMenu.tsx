@@ -266,7 +266,7 @@ export default function BakeryMenu({ items }: { items: BakeryItem[] }) {
           </div>
 
           <a
-            href="https://wa.me/250789754718?text=Hello%20SGC%20Bakery!%20I%20would%20like%20to%20order%20a%20wedding%20or%20party%20cake."
+            href="https://wa.me/250787157798?text=Hello%20SGC%20Bakery!%20I%20would%20like%20to%20order%20a%20wedding%20or%20party%20cake."
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-2 text-xs font-semibold text-amber-400 hover:text-amber-300"
@@ -300,7 +300,8 @@ export default function BakeryMenu({ items }: { items: BakeryItem[] }) {
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="group rounded-2xl overflow-hidden bg-[#0c1326] border border-white/10 hover:border-[#ffb703]/50 transition-all duration-300 hover:translate-y-[-4px] flex flex-col justify-between"
+                id={`item-${item.id}`}
+                className="group scroll-mt-40 rounded-2xl overflow-hidden bg-[#0c1326] border border-white/10 hover:border-[#ffb703]/50 transition-all duration-300 hover:translate-y-[-4px] flex flex-col justify-between"
               >
                 {/* Full cake photographs; illustrated everyday bakery items. */}
                 <div className={`relative w-full overflow-hidden border-b border-white/5 ${item.photo ? "aspect-[4/5] bg-[#e4ded4]" : "h-44 bg-slate-900/80 flex items-center justify-center p-6"}`}>

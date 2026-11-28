@@ -33,8 +33,11 @@ interface CartItem extends MenuItem {
   unitPrice: number;
 }
 
-export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: MenuItem[] }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS, initialCategory = "all" }: {
+  items: MenuItem[];
+  initialCategory?: string;
+}) {
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedPortions, setSelectedPortions] = useState<Record<number, string>>({});
@@ -249,7 +252,7 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
       </div>
 
       {/* Menu Grid */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
+      <section id="menu-items" className="scroll-mt-40 py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-white">
@@ -262,7 +265,7 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
           </div>
 
           <a
-            href="https://wa.me/250789754718?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20order%20food."
+            href="https://wa.me/250787157798?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20order%20food."
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-2 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
@@ -296,7 +299,8 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="group rounded-2xl overflow-hidden bg-[#0c1326] border border-white/10 hover:border-[#3460f0]/50 transition-all duration-300 hover:translate-y-[-4px] flex flex-col justify-between"
+                id={`item-${item.id}`}
+                className="group scroll-mt-40 rounded-2xl overflow-hidden bg-[#0c1326] border border-white/10 hover:border-[#3460f0]/50 transition-all duration-300 hover:translate-y-[-4px] flex flex-col justify-between"
               >
                 {/* Image Container */}
                 <div className="relative h-44 w-full bg-slate-900 overflow-hidden">
@@ -364,9 +368,11 @@ export default function FoodMenu({ items: FOOD_AND_DRINKS_ITEMS }: { items: Menu
                         Price
                       </span>
                       <span className="font-serif text-sm sm:text-base font-bold text-[#ffb703] tracking-wide">
-                        {typeof item.price === "number"
-                          ? `${item.price.toLocaleString()} RWF`
-                          : item.price}
+                        {item.portions?.length
+                          ? `${item.portions.map(({ price }) => price.toLocaleString("en-US")).join("/")} RWF`
+                          : typeof item.price === "number"
+                            ? `${item.price.toLocaleString("en-US")} RWF`
+                            : item.price}
                       </span>
                     </div>
 

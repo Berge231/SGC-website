@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Sparkles, Gamepad2, PartyPopper, Coffee, Shield } from "lucide-react";
+import { ArrowRight, Sparkles, TreePine, PartyPopper, Coffee, Shield } from "lucide-react";
 
 interface HeroSectionProps {
   onOpenBooking: () => void;
@@ -123,9 +123,10 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
               <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#0e162a] shadow-2xl">
                 <div className="relative h-[360px] sm:h-[420px] w-full">
                   <Image
-                    src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80"
-                    alt="High Tech Arcade & Amusement at Spiderman Game Center"
+                    src="/Images/home.png"
+                    alt="Outdoor play area at Spiderman Game Center in Masaka, Kigali"
                     fill
+                    sizes="(min-width: 1280px) 490px, (min-width: 1024px) 40vw, (min-width: 480px) 448px, 100vw"
                     priority
                     className="object-cover object-center filter brightness-90 contrast-105"
                   />
@@ -145,17 +146,17 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <span className="text-[11px] uppercase tracking-wider text-[#3460f0] font-semibold">
-                          Featured Simulator
+                          Outdoor Play
                         </span>
                         <h2 className="text-base font-serif font-bold text-white">
-                          High-Tech Motorcycle Racer
+                          Spiderman Game Center Outdoors
                         </h2>
                         <p className="text-xs text-slate-300">
-                          Dual telemetry steering, real-time speed &amp; tournament mode.
+                          A place for kids to play and families to spend time together in Masaka.
                         </p>
                       </div>
                       <div className="w-10 h-10 rounded-xl bg-[#3460f0]/20 border border-[#3460f0]/40 flex items-center justify-center shrink-0">
-                        <Gamepad2 className="w-5 h-5 text-[#3460f0]" />
+                        <TreePine aria-hidden="true" className="w-5 h-5 text-[#3460f0]" />
                       </div>
                     </div>
                   </div>

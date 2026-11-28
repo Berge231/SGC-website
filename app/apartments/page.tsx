@@ -172,7 +172,7 @@ export default function ApartmentsPage() {
     {
       step: "02",
       title: "Connect on WhatsApp",
-      desc: "Tap the direct WhatsApp button (+250 789 754 718) to initiate direct booking with our team.",
+      desc: "Tap the direct WhatsApp button (+250 787 157 798) to initiate direct booking with our team.",
     },
     {
       step: "03",
@@ -296,7 +296,7 @@ export default function ApartmentsPage() {
                 </a>
 
                 <a
-                  href="https://wa.me/250789754718?text=Hello%20ELITE%20Apartments!%20I%20would%20like%20to%20make%20an%20instant%20WhatsApp%20booking."
+                  href="https://wa.me/250787157798?text=Hello%20ELITE%20Apartments!%20I%20would%20like%20to%20make%20an%20instant%20WhatsApp%20booking."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-white font-semibold text-sm border border-white/20 hover:border-[#ffb703]/60 transition-all duration-300"
@@ -755,7 +755,7 @@ export default function ApartmentsPage() {
 
             <div className="lg:col-span-4 lg:text-right">
               <a
-                href="https://wa.me/250789754718?text=Hello%20ELITE%20Apartments!%20I%20am%20ready%20to%20reserve."
+                href="https://wa.me/250787157798?text=Hello%20ELITE%20Apartments!%20I%20am%20ready%20to%20reserve."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold px-6 py-3.5 rounded-full border border-slate-300 hover:border-[#3460f0] text-slate-800 hover:text-[#3460f0] bg-white transition-all shadow-sm"

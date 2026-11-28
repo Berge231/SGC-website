@@ -48,12 +48,12 @@ export default function Footer({ onOpenBooking }: { onOpenBooking: () => void })
               <div className="flex items-center gap-3 text-slate-300 text-xs sm:text-sm">
                 <Phone className="w-4 h-4 text-[#ffb703] shrink-0" />
                 <div className="flex flex-wrap gap-2">
-                  <a href="tel:+250787157798" className="hover:text-white transition-colors">
-                    +250 787 157 798
-                  </a>
-                  <span>/</span>
                   <a href="tel:+250789754718" className="hover:text-white transition-colors">
                     +250 789 754 718
+                  </a>
+                  <span>/</span>
+                  <a href="tel:+250787157798" className="hover:text-white transition-colors">
+                    +250 787 157 798
                   </a>
                 </div>
               </div>
@@ -72,7 +72,7 @@ export default function Footer({ onOpenBooking }: { onOpenBooking: () => void })
                   Follow Us:
                 </span>
                 <a
-                  href="https://wa.me/250789754718"
+                  href="https://wa.me/250787157798"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#3460f0] flex items-center justify-center text-white transition-colors"
@@ -157,10 +157,10 @@ export default function Footer({ onOpenBooking }: { onOpenBooking: () => void })
                 <strong className="text-white">Operating Hours:</strong> Open Daily until 10:00 PM
               </p>
               <p>
-                <strong className="text-white">Primary Phone:</strong> +250 787 157 798
+                <strong className="text-white">Primary Phone:</strong> +250 789 754 718
               </p>
               <p>
-                <strong className="text-white">Booking WhatsApp:</strong> +250 789 754 718
+                <strong className="text-white">Booking WhatsApp:</strong> +250 787 157 798
               </p>
               <p>
                 <strong className="text-white">Location:</strong> Masaka, Kigali, Rwanda

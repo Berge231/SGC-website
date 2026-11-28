@@ -5,215 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { Coffee, Cake, Utensils, Sparkles } from "lucide-react";
 
-export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => void }) {
-  const [activeCategory, setActiveCategory] = useState<"breakfast" | "bakery" | "dining" | "beverages">("breakfast");
+import type { CatalogProduct } from "@/lib/types";
 
-  const categories = [
-    { id: "breakfast", label: "Breakfast Menu", icon: Utensils, count: 9 },
-    { id: "bakery", label: "In-House Bakery & Cakes", icon: Cake, count: 6 },
-    { id: "dining", label: "Main Restaurant & Kids", icon: Sparkles, count: 6 },
-    { id: "beverages", label: "Coffee & Refreshments", icon: Coffee, count: 6 },
-  ];
+const categories = [
+  { id: "burgers", label: "Burgers & Wings", icon: Utensils },
+  { id: "specials", label: "Specials & Oven", icon: Sparkles },
+  { id: "coffee", label: "Coffee (Hot & Iced)", icon: Coffee },
+  { id: "wedding", label: "Wedding Cakes", icon: Cake },
+] as const;
 
-  const menuItems = {
-    breakfast: [
-      {
-        name: "Scrambled Eggs or Cheese Omelette",
-        desc: "Farm fresh organic eggs, aged cheddar or mozzarella, served with toasted sourdough and herb butter.",
-        tag: "Chef Signature",
-        price: "4,500 RWF",
-        image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Artisan Breakfast Sausages",
-        desc: "Tender seasoned beef or chicken sausages grilled to golden perfection with house glaze.",
-        tag: "Protein Rich",
-        price: "3,500 RWF",
-        image: "/food-and-drinks-menu/Images/offline-fallback.svg",
-      },
-      {
-        name: "Golden Cheese Potatoes",
-        desc: "Crispy roasted potato cubes tossed with melted raclette cheese, garlic, and fresh rosemary.",
-        tag: "Kids Favorite",
-        price: "4,000 RWF",
-        image: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Brioche French Toast",
-        desc: "Thick sliced brioche soaked in cinnamon vanilla custard, drizzled with acacia honey and fresh berries.",
-        tag: "Sweet Classic",
-        price: "5,000 RWF",
-        image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Vegetarian Spaghetti Pomodoro",
-        desc: "Al dente pasta simmered in roasted Italian plum tomato sauce, virgin olive oil, and fresh basil.",
-        tag: "Vegetarian",
-        price: "5,500 RWF",
-        image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Handmade Crepes & Cupcakes",
-        desc: "Thin French crepes folded with Nutella or strawberry compote, accompanied by vanilla cupcakes.",
-        tag: "House Made",
-        price: "3,500 RWF",
-        image: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Fresh Seasonal Fruit Platter",
-        desc: "Rwanda's finest sweet papaya, passion fruit, pineapple, and mango slices garnished with fresh mint.",
-        tag: "100% Natural",
-        price: "3,000 RWF",
-        image: "https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Specialty Rwandan Coffee / Spiced Tea",
-        desc: "Single-origin Arabica pour-over or authentic African spiced tea infused with ginger and cardamom.",
-        tag: "Hot Brew",
-        price: "2,500 RWF",
-        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Cold-Pressed Fresh Juices",
-        desc: "Daily extracted pure orange, passion fruit, watermelon, and tropical blended juices with zero additives.",
-        tag: "Zero Sugar Added",
-        price: "3,000 RWF",
-        image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80",
-      },
-    ],
-    bakery: [
-    {
-        "name": "2-Tier Cake Package",
-        "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-        "tag": "2 Tiers",
-        "price": "200,000 RWF",
-        "image": "/sgc-bakery/Images/2-tier.png"
-    },
-    {
-        "name": "3-Tier Cake Package",
-        "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-        "tag": "3 Tiers",
-        "price": "380,000 RWF",
-        "image": "/sgc-bakery/Images/3-tier.png"
-    },
-    {
-        "name": "4-Tier Cake Package",
-        "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-        "tag": "4 Tiers",
-        "price": "500,000 RWF",
-        "image": "/sgc-bakery/Images/4-tier.png"
-    },
-    {
-        "name": "5-Tier Cake Package",
-        "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-        "tag": "5 Tiers",
-        "price": "650,000 RWF",
-        "image": "/sgc-bakery/Images/5-tier.png"
-    },
-    {
-        "name": "6-Tier Cake Package",
-        "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-        "tag": "6 Tiers",
-        "price": "750,000 RWF",
-        "image": "/sgc-bakery/Images/6-tier.png"
-    },
-    {
-        "name": "7-Tier Cake Package",
-        "desc": "A celebration centerpiece for your wedding. Discuss flavors, colors and finishing details with our bakery team.",
-        "tag": "7 Tiers",
-        "price": "900,000 RWF",
-        "image": "/sgc-bakery/Images/7-tier.png"
-    }
-],
-    dining: [
-      {
-        name: "Stone-Baked Spiderman Margherita Pizza",
-        desc: "Hand-stretched artisan dough, fresh San Marzano tomato sauce, mozzarella fior di latte, and basil.",
-        tag: "Bestseller",
-        price: "8,500 RWF",
-        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Crispy Chicken Tenders & Golden Fries",
-        desc: "Tender breast strips crumbed in cornflakes, served with garlic herb dip and ketchup.",
-        tag: "Kids Favorite",
-        price: "6,000 RWF",
-        image: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Beef Sliders Trio with Cheddar",
-        desc: "Three mini Angus beef burgers on brioche buns with melted cheddar and caramelized onions.",
-        tag: "Family Share",
-        price: "7,500 RWF",
-        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Caramel Popcorn & Carnival Cotton Candy",
-        desc: "Warm freshly popped sweet corn and fluffy pink strawberry cotton candy on a stick.",
-        tag: "Carnival Treat",
-        price: "2,000 RWF",
-        image: "https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Italian Artisan Gelato Scoops",
-        desc: "Smooth creamy gelato available in vanilla bean, dark chocolate, strawberry, and pistachio.",
-        tag: "Chilled Bliss",
-        price: "3,000 RWF",
-        image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Loaded Cheesy Nachos Platter",
-        desc: "Crispy tortilla chips smothered in warm queso sauce, guacamole, salsa, and jalapenos.",
-        tag: "Parent Lounge Share",
-        price: "7,000 RWF",
-        image: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=600&q=80",
-      },
-    ],
-    beverages: [
-      {
-        name: "Signature Eucalyptus House Cooler",
-        desc: "Our famed house special praised by local guides: infused eucalyptus herbal reduction with lime and mint.",
-        tag: "House Highlight",
-        price: "3,500 RWF",
-        image: "https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Espresso & Cappuccino Barista Roast",
-        desc: "Freshly roasted Rwandan high-altitude beans prepared by our certified on-site barista.",
-        tag: "Barista Special",
-        price: "3,000 RWF",
-        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Oreo & Strawberry Gourmet Milkshakes",
-        desc: "Thick premium ice cream blended with crushed cookies, topped with whipped cream and cherry.",
-        tag: "Kids Craving",
-        price: "4,500 RWF",
-        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Iced Caramel Macchiato",
-        desc: "Double espresso poured over ice, silky cold milk, and layered sweet caramel sauce.",
-        tag: "Iced Refresher",
-        price: "4,000 RWF",
-        image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Tropical Sunrise Passion Punch",
-        desc: "Freshly blended passion fruit, pineapple, and splash of grenadine served with crushed ice.",
-        tag: "Natural Fruit",
-        price: "3,500 RWF",
-        image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80",
-      },
-      {
-        name: "Mineral Water & Sodas",
-        desc: "Chilled sparkling or still mineral water, Coca-Cola, Fanta, Sprite, and tonic.",
-        tag: "Classic Refresh",
-        price: "1,500 RWF",
-        image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80",
-      },
-    ],
-  };
+export default function MenuShowcase({ items }: { items: CatalogProduct[] }) {
+  const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]["id"]>("burgers");
+  const visibleItems = items.filter((item) => item.category === activeCategory);
 
   return (
     <section id="menu" className="relative py-24 sm:py-32 bg-[#080d1a] text-white">
@@ -228,11 +31,11 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight">
-              Culinary Delights &amp; <span className="italic font-light text-[#3460f0]">Specialty Coffee</span>
+              Food, Coffee &amp; <span className="italic font-light text-[#3460f0]">Wedding Cakes</span>
             </h2>
             <p className="text-slate-400 text-sm sm:text-base font-light max-w-2xl">
-              Freshly baked custom birthday cakes, hearty family breakfasts, hand-tossed pizzas,
-              and our renowned eucalyptus refreshments praised by Kigali parents.
+              Try burgers and wings, explore our oven-roasted specials, or enjoy a hot or iced coffee.
+              Planning a wedding? Browse our tiered cake packages.
             </p>
           </div>
 
@@ -328,7 +131,9 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
             return (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id as typeof activeCategory)}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(cat.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                   isActive
                     ? "bg-[#3460f0] text-white shadow-md shadow-[#3460f0]/30 font-semibold"
@@ -342,7 +147,7 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
                     isActive ? "bg-white/20 text-white" : "bg-white/5 text-slate-400"
                   }`}
                 >
-                  {cat.count}
+                  {items.filter((item) => item.category === cat.id).length}
                 </span>
               </button>
             );
@@ -350,22 +155,29 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
         </div>
 
         {/* Menu Cards Grid */}
+        {visibleItems.length === 0 && (
+          <p className="text-sm text-slate-400">No items are currently available in this category.</p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {menuItems[activeCategory].map((item, idx) => (
-            <div
-              key={idx}
+          {visibleItems.map((item) => (
+            <Link
+              key={item.id}
+              href={`${item.kind === "bakery" ? "/sgc-bakery" : "/food-and-drinks-menu"}#item-${item.id}`}
               className="group rounded-2xl overflow-hidden bg-[#0c1326]/80 backdrop-blur-md border border-white/10 hover:border-[#3460f0]/50 transition-all duration-300 hover:translate-y-[-4px] flex flex-col justify-between"
             >
               <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500 brightness-90"
-                />
+                {item.img && (
+                  <Image
+                    src={item.img}
+                    alt={item.name}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 brightness-90"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0c1326] via-transparent to-black/20" />
                 <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[#ffb703] border border-white/15">
-                  {item.tag}
+                  {item.categoryLabel}
                 </span>
               </div>
 
@@ -383,18 +195,17 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
 
                 <div className="pt-3 border-t border-white/10 flex items-center justify-between">
                   <span className="font-serif text-base font-bold text-[#ffb703] tracking-wide">
-                    {item.price}
+                    {item.portions?.length
+                      ? item.portions.map(({ price }) => price.toLocaleString("en-US")).join("/")
+                      : item.price.toLocaleString("en-US")} RWF
                   </span>
-                  <button
-                    onClick={onOpenBooking}
-                    className="text-xs font-semibold text-[#3460f0] group-hover:text-white flex items-center gap-1 hover:underline"
-                  >
-                    <span>Reserve Dish</span>
-                    <span>→</span>
-                  </button>
+                  <span className="text-xs font-semibold text-[#3460f0] group-hover:text-white flex items-center gap-1 group-hover:underline">
+                    <span>{item.kind === "bakery" ? "View in Bakery Menu" : "View in Food & Drinks Menu"}</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -413,7 +224,7 @@ export default function MenuShowcase({ onOpenBooking }: { onOpenBooking: () => v
             </p>
           </div>
           <a
-            href="https://wa.me/250789754718?text=Hello!%20I%20would%20like%20to%20order%20food/cake%20from%20Spiderman%20Game%20Center."
+            href="https://wa.me/250787157798?text=Hello!%20I%20would%20like%20to%20order%20food/cake%20from%20Spiderman%20Game%20Center."
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 px-6 py-3 rounded-full bg-[#ffb703] hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md"

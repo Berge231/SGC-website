@@ -136,7 +136,7 @@ export default function PartyPackages({ onOpenBooking }: PartyPackagesProps) {
               </h3>
             </div>
             <a
-              href="https://wa.me/250789754718?text=Hello!%20Please%20send%20me%20the%20seasonal%20events%20calendar."
+              href="https://wa.me/250787157798?text=Hello!%20Please%20send%20me%20the%20seasonal%20events%20calendar."
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs uppercase tracking-wider text-[#3460f0] font-bold hover:underline hidden sm:inline-flex items-center gap-1"

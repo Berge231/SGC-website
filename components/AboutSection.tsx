@@ -117,10 +117,10 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
                 Plan a Visit to Masaka
               </button>
               <a
-                href="tel:+250787157798"
+                href="tel:+250789754718"
                 className="px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white text-xs uppercase font-bold tracking-wider transition-all"
               >
-                Call Front Desk (+250 787 157 798)
+                Call Front Desk (+250 789 754 718)
               </a>
             </div>
           </div>

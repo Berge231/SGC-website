@@ -27,7 +27,7 @@ export default function ApartmentsFooter({ }: { onOpenBooking: () => void }) {
               </p>
               <div>
                 <a
-                  href="https://wa.me/250789754718?text=Hello%20ELITE%20Apartments!%20I%20am%20ready%20to%20start%20my%20reservation."
+                  href="https://wa.me/250787157798?text=Hello%20ELITE%20Apartments!%20I%20am%20ready%20to%20start%20my%20reservation."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#ffb703] hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-xl shadow-amber-500/20"
@@ -50,12 +50,12 @@ export default function ApartmentsFooter({ }: { onOpenBooking: () => void }) {
               <div className="flex items-center gap-3 text-slate-300 text-xs sm:text-sm">
                 <Phone className="w-4 h-4 text-[#ffb703] shrink-0" />
                 <div className="flex flex-wrap gap-2">
-                  <a href="tel:+250787157798" className="hover:text-white transition-colors">
-                    +250 787 157 798
-                  </a>
-                  <span>/</span>
                   <a href="tel:+250789754718" className="hover:text-white transition-colors">
                     +250 789 754 718
+                  </a>
+                  <span>/</span>
+                  <a href="tel:+250787157798" className="hover:text-white transition-colors">
+                    +250 787 157 798
                   </a>
                 </div>
               </div>
@@ -77,7 +77,7 @@ export default function ApartmentsFooter({ }: { onOpenBooking: () => void }) {
                   Follow Us:
                 </span>
                 <a
-                  href="https://wa.me/250789754718"
+                  href="https://wa.me/250787157798"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#3460f0] flex items-center justify-center text-white transition-colors"
@@ -168,10 +168,10 @@ export default function ApartmentsFooter({ }: { onOpenBooking: () => void }) {
             </h4>
             <div className="space-y-2 text-xs text-slate-400 font-light">
               <p>
-                <strong className="text-white">Direct WhatsApp Booking:</strong> +250 789 754 718
+                <strong className="text-white">Direct WhatsApp Booking:</strong> +250 787 157 798
               </p>
               <p>
-                <strong className="text-white">Front Desk Call:</strong> +250 787 157 798
+                <strong className="text-white">Front Desk Call:</strong> +250 789 754 718
               </p>
               <p>
                 <strong className="text-white">Email:</strong> spidermangamecenter@gmail.com

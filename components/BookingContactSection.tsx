@@ -57,16 +57,16 @@ export default function BookingContactSection() {
               Call Front Desk
             </h3>
             <a
-              href="tel:+250787157798"
+              href="tel:+250789754718"
               className="text-xs font-semibold text-[#3460f0] hover:underline block"
             >
-              +250 787 157 798
+              +250 789 754 718
             </a>
             <a
-              href="tel:+250789754718"
+              href="tel:+250787157798"
               className="text-xs font-semibold text-slate-600 hover:underline block mt-0.5"
             >
-              +250 789 754 718
+              +250 787 157 798
             </a>
           </div>
 
@@ -82,12 +82,12 @@ export default function BookingContactSection() {
               WhatsApp Support
             </h3>
             <a
-              href="https://wa.me/250789754718?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20inquire."
+              href="https://wa.me/250787157798?text=Hello%20Spiderman%20Game%20Center!%20I%20would%20like%20to%20inquire."
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold text-emerald-600 hover:underline block"
             >
-              +250 789 754 718
+              +250 787 157 798
             </a>
             <span className="text-[11px] text-slate-400 block mt-0.5">Contact our team</span>
           </div>

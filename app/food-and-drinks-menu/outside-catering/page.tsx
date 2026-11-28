@@ -172,7 +172,7 @@ export default function OutsideCateringPage() {
               ))}
             </div>
             <a
-              href={`https://wa.me/250789754718?text=${encodeURIComponent(`Hello Spiderman Game Center! I’d like to ask about the ${formatPrice(price)} outside catering buffet.`)}`}
+              href={`https://wa.me/250787157798?text=${encodeURIComponent(`Hello Spiderman Game Center! I’d like to ask about the ${formatPrice(price)} outside catering buffet.`)}`}
               className="mt-6 inline-flex rounded-xl bg-[#ffb703] px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-300"
               aria-label={`Ask about the ${formatPrice(price)} buffet on WhatsApp`}
             >
